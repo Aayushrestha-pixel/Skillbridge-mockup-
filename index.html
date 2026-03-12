@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillBridge — v5</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="device">
+
+
+<!-- ═══════════════════════════════════
+     SCREEN 1 — LOGIN
+═══════════════════════════════════ -->
+<div class="screen active" id="screen-login">
+  <div class="login-screen">
+    <div class="login-left">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:44px;">
+        <div class="logo-mark"></div>
+        <div class="sidebar-wordmark" style="font-size:19px;">Skill<span>Bridge</span></div>
+      </div>
+      <div class="login-tagline">Strengthen how<br>you think,<br><em>not just what<br>you submit.</em></div>
+      <div class="login-sub" style="margin-top:16px;">SkillBridge supports the development of thinking, discipline, and intellectual habit — across every stage of written work.</div>
+      <div class="login-trust">Built for universities where academic rigour matters.</div>
+    </div>
+    <div class="login-right">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:28px;">
+        <div class="logo-mark" style="width:26px;height:26px;"></div>
+        <div class="sidebar-wordmark" style="color:var(--forest-dk);font-size:15px;">Skill<span style="color:var(--warm);">Bridge</span></div>
+      </div>
+      <div class="login-heading">Access Portal</div>
+      <div class="login-subhead">Access Portal As</div>
+      <div class="login-microcopy">Your institution assigns your primary role.<br>Multiple roles appear automatically when applicable.</div>
+      <div class="role-grid">
+        <div class="role-opt selected" onclick="selectRole(this,'student')">
+          <div class="role-initial">S</div>
+          <div class="role-name">Student</div>
+          <div class="role-tag">Submit and reflect</div>
+        </div>
+        <div class="role-opt" onclick="selectRole(this,'teacher')">
+          <div class="role-initial">T</div>
+          <div class="role-name">Teacher / Mentor</div>
+          <div class="role-tag">Evaluate and guide</div>
+        </div>
+        <div class="role-opt" onclick="selectRole(this,'admin')">
+          <div class="role-initial">A</div>
+          <div class="role-name">Administrator</div>
+          <div class="role-tag">Govern and review</div>
+        </div>
+      </div>
+      <div class="role-desc-box" id="role-desc">Students work through structured assignment stages. Each draft, reflection, and session is recorded as part of a developmental record.</div>
+      <div class="field-wrap" style="margin-bottom:10px;">
+        <label class="field-label">Institutional Email</label>
+        <input class="field-input" type="email" value="anish.poudel@ku.edu.np" />
+      </div>
+      <div class="field-wrap" style="margin-bottom:18px;">
+        <label class="field-label">Password</label>
+        <input class="field-input" type="password" value="••••••••" />
+      </div>
+      <button class="btn btn-primary btn-lg" style="width:100%;justify-content:center;" onclick="loginGo()">Continue to Portal</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     SCREEN 2 — STUDENT DASHBOARD
+═══════════════════════════════════ -->
+<div class="screen" id="screen-student-dash">
+  <div class="app-shell">
+    <div class="sidebar">
+      <div class="sidebar-logo"><div class="logo-mark"></div><div class="sidebar-wordmark">Skill<span>Bridge</span></div></div>
+      <div class="sidebar-nav">
+        <div class="nav-section-label">Student</div>
+        <div class="nav-item active"><div class="nav-mark"></div> Dashboard</div>
+        <div class="nav-item" onclick="goTo('screen-assignment')"><div class="nav-mark"></div> My Assignments <span class="nav-count">2</span></div>
+        <div class="nav-item" onclick="goTo('screen-tutor')"><div class="nav-mark"></div> AI Tutor</div>
+        <div class="nav-section-label">Record</div>
+        <div class="nav-item"><div class="nav-mark"></div> Submission History</div>
+        <div class="nav-item" onclick="openModal('modal-grade-release')"><div class="nav-mark"></div> Grade and Feedback</div>
+        <div class="nav-item"><div class="nav-mark"></div> Development Record</div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-chip"><div class="user-avatar">AP</div><div><div class="user-name">Anish Poudel</div><div class="user-role">Student · BIM IV</div></div></div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="stage-ribbon">
+        <div id="dash-ribbon-text"><span style="font-weight:600;">Stage 3 of 4</span> — The Causes of World War I &nbsp;&middot;&nbsp; History 101 &nbsp;&middot;&nbsp; Prof. Sharma</div>
+        <div class="stage-ribbon-note">Faculty observe patterns and process data, not the content of AI sessions.</div>
+      </div>
+      <div class="topbar">
+        <div class="topbar-title">Anish Poudel</div>
+        <button class="btn btn-ghost btn-sm" onclick="goTo('screen-login')">Log out</button>
+      </div>
+      <div class="content">
+        <div class="g3" style="margin-bottom:18px;">
+          <div class="card" style="border-top:3px solid var(--warm);cursor:pointer;" onclick="goTo('screen-assignment')">
+            <div class="stat-label">Current Assignment</div>
+            <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--forest-dk);margin:7px 0 4px;line-height:1.35;">The Causes of World War I</div>
+            <div class="stat-sub" id="dash-stage-label" style="margin-bottom:10px;">History 101 &nbsp;·&nbsp; Stage 3 of 4</div>
+            <div class="prog-bar"><div class="prog-fill warm" id="dash-prog" style="width:60%"></div></div>
+            <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-size:11px;color:var(--ink-muted);" id="dash-due">Due Friday, March 6</div>
+              <div style="font-size:11px;color:var(--forest);" id="dash-action">Continue</div>
+            </div>
+          </div>
+          <div class="card" style="border-top:3px solid var(--forest);cursor:pointer;" onclick="openModal('modal-effort')">
+            <div class="stat-label">Development Index</div>
+            <div style="display:flex;align-items:flex-end;gap:8px;margin:7px 0 4px;">
+              <div class="stat-value">72</div>
+              <div style="font-size:12px;color:var(--ink-muted);padding-bottom:5px;">/ 100</div>
+            </div>
+            <div style="font-size:11px;color:var(--ink-muted);margin-bottom:10px;">+4 from previous week</div>
+            <div class="prog-bar"><div class="prog-fill" style="width:72%"></div></div>
+            <div style="margin-top:10px;font-size:11px;color:var(--forest);">View breakdown</div>
+          </div>
+          <div class="card" style="border-top:3px solid var(--sage);">
+            <div class="stat-label">Next Deadline</div>
+            <div style="font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--forest-dk);margin:7px 0 2px;" id="dash-deadline-title">Friday, March 6</div>
+            <div style="font-size:12px;color:var(--ink-muted);margin-bottom:12px;" id="dash-deadline-sub">11:59 PM</div>
+            <div class="label-pill lp-warm" id="dash-deadline-label" style="margin-bottom:8px;">Draft v4 due</div>
+            <div style="font-size:11px;color:var(--ink-muted);">Supply Chain essay due March 12</div>
+          </div>
+        </div>
+        <div class="mentor-note" style="margin-bottom:18px;">
+          <div class="mentor-note-label">Mentor Note</div>
+          <div class="mentor-note-text">Beginning work earlier in the assignment cycle tends to support deeper analytical engagement. Students who distribute effort across multiple sessions consistently demonstrate stronger revision depth.</div>
+        </div>
+        <div style="margin-bottom:11px;display:flex;justify-content:space-between;align-items:center;">
+          <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--forest-dk);">All Assignments</div>
+          <button class="btn btn-ghost btn-sm">View all</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="assignment-item active-asgn" id="dash-asgn-ww1" onclick="goTo('screen-assignment')">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--warm);flex-shrink:0;" id="dash-asgn-dot"></div>
+            <div style="flex:1;">
+              <div style="font-size:13.5px;font-weight:600;color:var(--ink);">The Causes of World War I</div>
+              <div style="font-size:11px;color:var(--ink-muted);">History 101 &nbsp;·&nbsp; Prof. Sharma</div>
+            </div>
+            <div style="min-width:86px;"><div style="font-size:10px;color:var(--ink-muted);margin-bottom:4px;" id="dash-list-stage">Stage 3 / 4</div><div class="prog-bar"><div class="prog-fill warm" id="dash-list-prog" style="width:60%"></div></div></div>
+            <div style="font-size:11px;color:var(--ink-muted);" id="dash-list-due">Due March 6</div>
+            <div class="label-pill lp-warm" id="dash-list-pill">Draft due</div>
+          </div>
+          <div class="assignment-item active-asgn">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--sage);flex-shrink:0;"></div>
+            <div style="flex:1;"><div style="font-size:13.5px;font-weight:600;">Supply Chain Disruptions Post-2020</div><div style="font-size:11px;color:var(--ink-muted);">Economics 202 &nbsp;·&nbsp; Prof. Adhikari</div></div>
+            <div style="min-width:86px;"><div style="font-size:10px;color:var(--ink-muted);margin-bottom:4px;">Stage 2 / 4</div><div class="prog-bar"><div class="prog-fill" style="width:35%"></div></div></div>
+            <div style="font-size:11px;color:var(--ink-muted);">Due March 12</div>
+            <div class="label-pill lp-forest">Research</div>
+          </div>
+          <div class="assignment-item done-asgn">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--forest);flex-shrink:0;"></div>
+            <div style="flex:1;"><div style="font-size:13.5px;font-weight:600;">Impact of Remittance on Nepali Economy</div><div style="font-size:11px;color:var(--ink-muted);">Economics 101 &nbsp;·&nbsp; Prof. Adhikari</div></div>
+            <div style="min-width:86px;"><div style="font-size:10px;color:var(--ink-muted);margin-bottom:4px;">Complete</div><div class="prog-bar"><div class="prog-fill" style="width:100%"></div></div></div>
+            <div style="font-size:11px;color:var(--ink-muted);">Submitted March 1</div>
+            <div class="label-pill lp-forest">Submitted</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     SCREEN 3 — ASSIGNMENT
+═══════════════════════════════════ -->
+<div class="screen" id="screen-assignment">
+  <div class="app-shell">
+    <div class="sidebar">
+      <div class="sidebar-logo"><div class="logo-mark"></div><div class="sidebar-wordmark">Skill<span>Bridge</span></div></div>
+      <div class="sidebar-nav">
+        <div class="nav-section-label">Student</div>
+        <div class="nav-item" onclick="goTo('screen-student-dash')"><div class="nav-mark"></div> Dashboard</div>
+        <div class="nav-item active"><div class="nav-mark"></div> My Assignments <span class="nav-count">2</span></div>
+        <div class="nav-item" onclick="goTo('screen-tutor')"><div class="nav-mark"></div> AI Tutor</div>
+        <div class="nav-section-label">Record</div>
+        <div class="nav-item"><div class="nav-mark"></div> Submission History</div>
+        <div class="nav-item"><div class="nav-mark"></div> Reflections</div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-chip"><div class="user-avatar">AP</div><div><div class="user-name">Anish Poudel</div><div class="user-role">Student · BIM IV</div></div></div>
+      </div>
+    </div>
+    <div class="main refl-stage-bg">
+      <div class="topbar" style="background:var(--parchment);">
+        <button class="back-btn" onclick="goTo('screen-student-dash')">Back to Dashboard</button>
+        <div class="topbar-title" style="flex:1;padding-left:14px;">The Causes of World War I</div>
+        <div class="label-pill lp-muted">History 101</div>
+        <button class="btn btn-ghost btn-sm" onclick="openModal('modal-rubric')">View Rubric</button>
+        <button class="btn btn-ghost btn-sm" onclick="goTo('screen-tutor')">AI Tutor</button>
+      </div>
+      <div class="content">
+        <!-- Stage tracker -->
+        <div class="card" style="margin-bottom:18px;">
+          <div style="font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:2px;">Assignment Progress</div>
+          <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--forest-dk);margin-bottom:16px;">Stage 3 of 4 — First Draft Submission</div>
+          <div class="stage-track">
+            <div class="stage-item"><div class="stage-dot sd-done">1</div><div class="stage-lbl">Proposal</div></div>
+            <div class="stage-conn sc-done"></div>
+            <div class="stage-item"><div class="stage-dot sd-done">2</div><div class="stage-lbl">Research Notes</div></div>
+            <div class="stage-conn sc-done"></div>
+            <div class="stage-item"><div class="stage-dot sd-active">3</div><div class="stage-lbl active">First Draft</div></div>
+            <div class="stage-conn"></div>
+            <div class="stage-item"><div class="stage-dot sd-locked">4</div><div class="stage-lbl">Final Submission</div></div>
+          </div>
+          <div style="background:var(--mist);border-left:3px solid var(--warm);padding:11px 15px;display:flex;justify-content:space-between;align-items:center;border-radius:var(--radius);">
+            <div><div style="font-size:10px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;">Deadline</div><div style="font-size:13.5px;font-weight:600;">Friday, March 6 &nbsp;·&nbsp; 11:59 PM</div></div>
+            <div style="font-size:12px;color:var(--ink-muted);">2 days remaining</div>
+          </div>
+        </div>
+
+        <div class="g2">
+          <!-- LEFT: Drafts + faculty feedback -->
+          <div style="display:flex;flex-direction:column;gap:13px;">
+            <div class="card">
+              <div style="font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:13px;">Draft Version History</div>
+              <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px;">
+                <div style="display:flex;align-items:center;gap:11px;padding:8px 11px;background:var(--mist);border-radius:var(--radius);border-left:2px solid var(--forest);">
+                  <div style="font-family:'DM Mono',monospace;font-size:9.5px;color:var(--ink-muted);">v1</div>
+                  <div style="flex:1;font-size:12px;font-weight:500;">ww1_draft_v1.docx</div>
+                  <div style="font-size:10px;color:var(--ink-muted);">Feb 28</div>
+                  <div style="font-family:'DM Mono',monospace;font-size:11px;">842 w</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:11px;padding:8px 11px;background:var(--mist);border-radius:var(--radius);border-left:2px solid var(--forest);">
+                  <div style="font-family:'DM Mono',monospace;font-size:9.5px;color:var(--ink-muted);">v2</div>
+                  <div style="flex:1;font-size:12px;font-weight:500;">ww1_draft_v2.docx</div>
+                  <div style="font-size:10px;color:var(--ink-muted);">Mar 1</div>
+                  <div style="font-family:'DM Mono',monospace;font-size:11px;">1,204 w</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:11px;padding:8px 11px;background:var(--parchment);border-radius:var(--radius);border-left:2px solid var(--warm);">
+                  <div style="font-family:'DM Mono',monospace;font-size:9.5px;color:var(--warm);">v3</div>
+                  <div style="flex:1;font-size:12px;font-weight:600;">ww1_draft_v3_current.docx</div>
+                  <div style="font-size:10px;color:var(--ink-muted);">Today</div>
+                  <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);font-weight:600;">1,587 w</div>
+                </div>
+              </div>
+              <!-- Faculty feedback thread -->
+              <div class="feedback-thread">
+                <div class="feedback-thread-label">Faculty Feedback — Draft v2</div>
+                <div class="feedback-thread-body">
+                  <div class="feedback-avatar">RS</div>
+                  <div style="flex:1;">
+                    <div style="font-size:10.5px;font-weight:600;color:var(--ink-mid);margin-bottom:4px;">Prof. R. Sharma &nbsp;<span style="font-weight:400;color:var(--ink-muted);">Mar 2</span></div>
+                    <div style="font-size:12px;color:var(--ink-mid);line-height:1.6;">The argument in Section 2 would benefit from a stronger distinction between proximate and structural causes. Your use of primary sources in the opening is strong — carry that same rigour into the analysis of alliance obligations.</div>
+                  </div>
+                </div>
+              </div>
+              <div style="border:1.5px dashed var(--border);background:var(--mist);padding:14px;text-align:center;border-radius:var(--radius);cursor:pointer;margin-bottom:11px;">
+                <div style="font-size:12px;color:var(--ink-mid);margin-bottom:2px;">Upload new draft version</div>
+                <div style="font-size:10px;color:var(--ink-muted);">.docx or .pdf &nbsp;·&nbsp; Max 10 MB</div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-outline" style="flex:1;justify-content:center;" onclick="submitDraft()">Submit Draft v4</button>
+                <button class="btn btn-primary" style="flex:1;justify-content:center;" onclick="submitFinal()">Submit Final</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Structured reflection -->
+          <div>
+            <div class="refl-heading">Thoughtful reflection strengthens academic judgment. Answer each question with honesty and specificity. Minimum 40 words per response.</div>
+
+            <div class="refl-q-card">
+              <div class="refl-q-header"><div class="refl-q-num">1</div><div class="refl-q-text">What was your weakest argument in this draft?</div></div>
+              <div class="refl-q-body">
+                <textarea class="field-textarea" rows="2" placeholder="Identify one argument that requires stronger evidence or clearer reasoning." oninput="updateWordCount(this)"></textarea>
+                <div class="refl-word-count">0 / 40 words minimum</div>
+              </div>
+            </div>
+
+            <div class="refl-q-card">
+              <div class="refl-q-header"><div class="refl-q-num">2</div><div class="refl-q-text">What feedback changed your thinking most?</div></div>
+              <div class="refl-q-body">
+                <textarea class="field-textarea" rows="2" placeholder="Describe a piece of feedback that shifted your approach or revised your argument." oninput="updateWordCount(this)"></textarea>
+                <div class="refl-word-count">0 / 40 words minimum</div>
+              </div>
+            </div>
+
+            <div class="refl-q-card">
+              <div class="refl-q-header"><div class="refl-q-num">3</div><div class="refl-q-text">What would you improve with three more days?</div></div>
+              <div class="refl-q-body">
+                <textarea class="field-textarea" rows="2" placeholder="Be precise. Identify which section, argument, or source you would revisit." oninput="updateWordCount(this)"></textarea>
+                <div class="refl-word-count">0 / 40 words minimum</div>
+              </div>
+            </div>
+
+            <div class="refl-q-card" style="border-color:rgba(91,158,122,0.4);">
+              <div class="refl-q-header" style="background:rgba(91,158,122,0.07);border-bottom-color:rgba(91,158,122,0.2);">
+                <div class="refl-q-num" style="background:var(--sage);">4</div>
+                <div class="refl-q-text" style="color:var(--forest);">How did AI influence your draft?</div>
+              </div>
+              <div class="refl-q-body">
+                <textarea class="field-textarea" rows="2" id="refl-ai-textarea" placeholder="Consider how AI tutor sessions shaped your thinking, structure, or argument." oninput="updateWordCount(this);checkAIReflection(this)"></textarea>
+                <div class="refl-word-count">0 / 40 words minimum</div>
+                <div class="principle-box" id="refl-followup-ai">Academic rigour requires independent source verification. Ensure that claims introduced through AI-assisted drafting have been confirmed against primary or peer-reviewed sources.</div>
+              </div>
+            </div>
+
+            <button class="btn btn-outline" style="width:100%;justify-content:center;margin-top:13px;" onclick="showToast('Reflection draft saved.')">Save reflection draft</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     SCREEN 4 — AI TUTOR
+═══════════════════════════════════ -->
+<div class="screen" id="screen-tutor">
+  <div class="app-shell">
+    <div class="sidebar">
+      <div class="sidebar-logo"><div class="logo-mark"></div><div class="sidebar-wordmark">Skill<span>Bridge</span></div></div>
+      <div class="sidebar-nav">
+        <div class="nav-section-label">Student</div>
+        <div class="nav-item" onclick="goTo('screen-student-dash')"><div class="nav-mark"></div> Dashboard</div>
+        <div class="nav-item" onclick="goTo('screen-assignment')"><div class="nav-mark"></div> My Assignments <span class="nav-count">2</span></div>
+        <div class="nav-item active"><div class="nav-mark"></div> AI Tutor</div>
+        <div class="nav-section-label">Record</div>
+        <div class="nav-item"><div class="nav-mark"></div> Submission History</div>
+        <div class="nav-item"><div class="nav-mark"></div> Development Record</div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-chip"><div class="user-avatar">AP</div><div><div class="user-name">Anish Poudel</div><div class="user-role">Student · BIM IV</div></div></div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="topbar">
+        <button class="back-btn" onclick="goTo('screen-assignment')">Back to assignment</button>
+        <div class="topbar-title" style="flex:1;padding-left:14px;">AI Tutor</div>
+        <div class="label-pill lp-forest">Guided enquiry mode</div>
+        <div style="font-size:11px;color:var(--ink-muted);">No direct answers are given.</div>
+      </div>
+      <div class="content" style="padding:20px;">
+        <div style="display:grid;grid-template-columns:1fr 288px;gap:18px;height:100%;">
+          <div class="chat-panel">
+            <div class="chat-header">
+              <div class="chat-indicator"></div>
+              <div>
+                <div style="font-size:13.5px;color:rgba(255,255,255,0.88);font-weight:600;">SkillBridge Tutor</div>
+                <div style="font-size:9.5px;color:rgba(255,255,255,0.35);letter-spacing:1.5px;text-transform:uppercase;margin-top:1px;">History 101 &nbsp;&middot;&nbsp; Guided enquiry</div>
+              </div>
+              <div style="margin-left:auto;font-size:10px;color:rgba(255,255,255,0.28);">11 queries today</div>
+            </div>
+            <div style="background:rgba(42,107,74,0.05);padding:8px 18px;border-bottom:1px solid var(--border);font-size:11px;color:var(--ink-muted);font-style:italic;line-height:1.5;">
+              This tutor responds with questions, not answers. Sessions are bounded to support independent thinking between queries. Activity is recorded as part of your process data.
+            </div>
+            <div class="chat-messages" id="chat-messages">
+              <div class="msg msg-tutor"><div class="msg-label">Tutor</div><div class="msg-bubble mb-tutor">Good morning, Anish. You are working on Stage 3 of your World War I essay. What aspect of your argument would you like to think through?</div></div>
+              <div class="msg msg-student"><div class="msg-label student">You</div><div class="msg-bubble mb-student">I used AI to help outline my argument. Can you check if it makes sense?</div></div>
+              <div class="msg msg-tutor"><div class="msg-label">Tutor</div><div class="msg-bubble mb-tutor">Before we examine the outline — which specific claims within it did you verify through your own Stage 2 research? Academic rigour requires that AI-assisted drafting be checked against independent sources.</div><div class="principle-box visible">Academic practice requires that reasoning drawn from any external source — including AI — be independently confirmed before inclusion in scholarly work.</div></div>
+              <div class="msg msg-student"><div class="msg-label student">You</div><div class="msg-bubble mb-student">I argued that nationalism was the main cause, but I am not certain that is sufficient.</div></div>
+              <div class="msg msg-tutor"><div class="msg-label">Tutor</div><div class="msg-bubble mb-tutor">What was the structure of European alliance systems between 1879 and 1914? How might those political arrangements interact with nationalist pressures? Return to your Stage 2 research notes before responding.</div></div>
+            </div>
+            <div class="chat-input-row">
+              <input class="chat-input" type="text" placeholder="Ask a question about your assignment..." id="chat-input-field" onkeydown="if(event.key==='Enter')sendMsg()" />
+              <button class="btn btn-primary btn-sm" onclick="sendMsg()">Send</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:13px;">
+            <div class="card">
+              <div class="stat-label" style="margin-bottom:8px;">Current Assignment</div>
+              <div style="font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:3px;">The Causes of World War I</div>
+              <div style="font-size:11px;color:var(--ink-muted);margin-bottom:9px;">History 101 &nbsp;·&nbsp; Stage 3 of 4</div>
+              <div class="prog-bar"><div class="prog-fill warm" style="width:60%"></div></div>
+            </div>
+            <div class="card">
+              <div class="stat-label" style="margin-bottom:9px;">Session Summary</div>
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                <div style="display:flex;justify-content:space-between;"><span style="font-size:12px;color:var(--ink-muted);">Queries today</span><span style="font-family:'DM Mono',monospace;font-size:12.5px;color:var(--ink-mid);">11</span></div>
+                <div style="display:flex;justify-content:space-between;"><span style="font-size:12px;color:var(--ink-muted);">Question quality</span><span style="font-family:'DM Mono',monospace;font-size:12.5px;color:var(--ink-mid);">7.2 / 10</span></div>
+                <div style="display:flex;justify-content:space-between;"><span style="font-size:12px;color:var(--ink-muted);">Surface-level queries</span><span style="font-family:'DM Mono',monospace;font-size:12.5px;color:var(--ink-mid);">3</span></div>
+              </div>
+            </div>
+            <div class="card-quiet">
+              <div class="stat-label" style="margin-bottom:6px;">Confidentiality note</div>
+              <div style="font-size:11.5px;color:var(--ink-muted);line-height:1.6;">Faculty observe query frequency and quality patterns. The content of individual exchanges is not disclosed.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     SCREEN 5 — TEACHER DASHBOARD
+═══════════════════════════════════ -->
+<div class="screen" id="screen-teacher-dash">
+  <div class="app-shell">
+    <div class="sidebar">
+      <div class="sidebar-logo"><div class="logo-mark"></div><div class="sidebar-wordmark">Skill<span>Bridge</span></div></div>
+      <div class="sidebar-nav">
+        <div class="nav-section-label teaching">Teaching — Evaluation</div>
+        <div class="nav-item teach-item active"><div class="nav-mark"></div> Student Overview</div>
+        <div class="nav-item teach-item"><div class="nav-mark"></div> Assignments <span class="nav-count">4</span></div>
+        <div class="nav-item teach-item"><div class="nav-mark"></div> Draft Comparisons</div>
+        <div class="nav-item teach-item"><div class="nav-mark"></div> Rubric Builder</div>
+        <div class="nav-section-label mentoring" style="margin-top:4px;">Mentoring — Development</div>
+        <div class="nav-item mentor-item" onclick="goTo('screen-mentor-cohort')"><div class="nav-mark"></div> Cohort View</div>
+        <div class="nav-item mentor-item" onclick="goTo('screen-mentor-reflections')"><div class="nav-mark"></div> Reflection Responses</div>
+        <div class="nav-item mentor-item"><div class="nav-mark"></div> Development Trends</div>
+        <div class="nav-section-label" style="margin-top:4px;">Tools</div>
+        <div class="nav-item"><div class="nav-mark"></div> Create Assignment</div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-chip"><div class="user-avatar" style="background:var(--sage);">RS</div><div><div class="user-name">Prof. R. Sharma</div><div class="user-role">Teacher / Mentor · History</div></div></div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-title">Student Overview</div>
+        <div class="label-pill lp-muted">History 101</div>
+        <div class="label-pill lp-sage">Mentoring: Cohort A</div>
+        <button class="btn btn-ghost btn-sm" onclick="goTo('screen-login')">Log out</button>
+      </div>
+      <div class="content">
+        <div class="g4" style="margin-bottom:20px;">
+          <div class="card" style="border-top:3px solid var(--forest);"><div class="stat-label">Enrolled</div><div class="stat-value">34</div><div class="stat-sub">Active this week: 31</div></div>
+          <div class="card" style="border-top:3px solid var(--warm);"><div class="stat-label">Pending Review</div><div class="stat-value">8</div><div class="stat-sub">Stage 3 drafts awaiting</div></div>
+          <div class="card" style="border-top:3px solid var(--sage);"><div class="stat-label">Avg Development Index</div><div class="stat-value">61</div><div class="stat-sub">+4 from previous week</div></div>
+          <div class="card" style="border-top:3px solid var(--mint);"><div class="stat-label">On-time Submission</div><div class="stat-value">79%</div><div class="stat-sub">26 of 34 students</div></div>
+        </div>
+        <div style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;">
+          <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--forest-dk);">Process Indicators</div>
+          <div style="font-size:11px;color:var(--ink-muted);font-style:italic;">Select an indicator to review suggested responses.</div>
+        </div>
+        <div class="g4" style="margin-bottom:20px;">
+          <div class="diag-card" onclick="openModal('modal-intervention-lehg')"><div class="diag-rule" style="background:var(--flag-a);"></div><div class="diag-title">Grade–Process Discrepancy</div><div class="diag-desc">Development Index below 40, grade above 75. Process record does not reflect the submitted outcome.</div><div class="diag-status-line">Pattern observed across 3 or more assignments.</div><div class="diag-count">3</div></div>
+          <div class="diag-card" onclick="openModal('modal-intervention-helg')"><div class="diag-rule" style="background:var(--warm);"></div><div class="diag-title">Unrecognised Development</div><div class="diag-desc">Consistent drafts and reflections submitted, but grade below 50. Engagement is present; outcome may warrant review.</div><div class="diag-status-line">Isolated occurrence — one assignment.</div><div class="diag-count">2</div></div>
+          <div class="diag-card" onclick="openModal('modal-intervention-ai')"><div class="diag-rule" style="background:var(--sage);"></div><div class="diag-title">AI Support Overdependence</div><div class="diag-desc">High AI query count with low question quality scores. Use may not be supporting independent reasoning.</div><div class="diag-status-line">Moderate: 3 students. Sustained: 1 student.</div><div class="diag-count">4</div></div>
+          <div class="diag-card" onclick="openModal('modal-intervention-silent')"><div class="diag-rule" style="background:var(--ink-muted);"></div><div class="diag-title">Low Engagement Signals</div><div class="diag-desc">No recorded platform activity for 5 or more days. Submission deadline is approaching.</div><div class="diag-status-line">High submission risk — deadline in 2 days.</div><div class="diag-count">5</div></div>
+        </div>
+        <div class="g2">
+          <div class="data-table">
+            <div class="table-head" style="grid-template-columns:1fr 80px 72px 56px 90px;"><div>Student</div><div>Stages</div><div>Dev. Index</div><div>Grade</div><div>Indicator</div></div>
+            <div class="table-row" style="grid-template-columns:1fr 80px 72px 56px 90px;"><div style="display:flex;align-items:center;gap:9px;"><div class="student-av">AP</div><div><div style="font-weight:500;">Anish Poudel</div><div style="font-size:10px;color:var(--ink-muted);font-family:'DM Mono',monospace;">BIM-047</div></div></div><div class="mini-dots"><div class="md md-done"></div><div class="md md-done"></div><div class="md md-active"></div><div class="md md-locked"></div></div><div style="font-family:'DM Mono',monospace;font-size:13px;font-weight:600;color:var(--forest);">72</div><div>B+</div><div class="status-tag st-clear">No indication</div></div>
+            <div class="table-row" style="grid-template-columns:1fr 80px 72px 56px 90px;"><div style="display:flex;align-items:center;gap:9px;"><div class="student-av" style="background:var(--warm);">SR</div><div><div style="font-weight:500;">Sita Rana</div><div style="font-size:10px;color:var(--ink-muted);font-family:'DM Mono',monospace;">BIM-031</div></div></div><div class="mini-dots"><div class="md md-done"></div><div class="md md-done"></div><div class="md md-done"></div><div class="md md-locked"></div></div><div style="font-family:'DM Mono',monospace;font-size:13px;font-weight:600;color:var(--ink-mid);">38</div><div>A−</div><div class="status-tag st-flag">Grade–process gap</div></div>
+            <div class="table-row" style="grid-template-columns:1fr 80px 72px 56px 90px;"><div style="display:flex;align-items:center;gap:9px;"><div class="student-av" style="background:var(--sage);">PK</div><div><div style="font-weight:500;">Priya KC</div><div style="font-size:10px;color:var(--ink-muted);font-family:'DM Mono',monospace;">BIM-062</div></div></div><div class="mini-dots"><div class="md md-done"></div><div class="md md-done"></div><div class="md md-active"></div><div class="md md-locked"></div></div><div style="font-family:'DM Mono',monospace;font-size:13px;font-weight:600;color:var(--forest);">81</div><div>C+</div><div class="status-tag st-review">Unrecognised dev.</div></div>
+            <div class="table-row" style="grid-template-columns:1fr 80px 72px 56px 90px;"><div style="display:flex;align-items:center;gap:9px;"><div class="student-av" style="background:var(--ink-muted);">RM</div><div><div style="font-weight:500;">Rohan Magar</div><div style="font-size:10px;color:var(--ink-muted);font-family:'DM Mono',monospace;">BIM-019</div></div></div><div class="mini-dots"><div class="md md-done"></div><div class="md md-locked"></div><div class="md md-locked"></div><div class="md md-locked"></div></div><div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--ink-muted);">—</div><div style="color:var(--ink-muted);">—</div><div class="status-tag st-low">Low engagement</div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:13px;">
+            <div class="card-quiet" style="border-left:3px solid var(--sage);"><div class="stat-label" style="margin-bottom:8px;">Process feedback</div><div style="font-size:12.5px;color:var(--ink-mid);margin-bottom:12px;line-height:1.6;">You have graded 6 assignments this week. Process-specific feedback helps students understand the basis of assessment and how to improve their approach.</div><button class="btn btn-outline btn-sm">Add process feedback</button></div>
+            <div class="card"><div class="stat-label" style="margin-bottom:11px;">AI Usage Pattern — This Week</div><div class="bar-chart-h"><div class="bar-h-row"><div class="bar-h-label">Outlining</div><div class="bar-h-track"><div class="bar-h-fill" style="width:72%;"></div></div><div class="bar-h-val">72%</div></div><div class="bar-h-row"><div class="bar-h-label">Phrasing</div><div class="bar-h-track"><div class="bar-h-fill mid" style="width:54%;"></div></div><div class="bar-h-val">54%</div></div><div class="bar-h-row"><div class="bar-h-label">Source checking</div><div class="bar-h-track"><div class="bar-h-fill" style="width:33%;"></div></div><div class="bar-h-val">33%</div></div><div class="bar-h-row"><div class="bar-h-label">Argument building</div><div class="bar-h-track"><div class="bar-h-fill note" style="width:61%;"></div></div><div class="bar-h-val">61%</div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     SCREEN 6 — MENTOR COHORT VIEW
+═══════════════════════════════════ -->
+<div class="screen" id="screen-mentor-cohort">
+  <div class="app-shell">
+    <div class="sidebar">
+      <div class="sidebar-logo"><div class="logo-mark"></div><div class="sidebar-wordmark">Skill<span>Bridge</span></div></div>
+      <div class="sidebar-nav">
+        <div class="nav-section-label teaching">Teaching — Evaluation</div>
+        <div class="nav-item teach-item" onclick="goTo('screen-teacher-dash')"><div class="nav-mark"></div> Student Overview</div>
+        <div class="nav-item teach-item"><div class="nav-mark"></div> Assignments <span class="nav-count">4</span></div>
+        <div class="nav-item teach-item"><div class="nav-mark"></div> Draft Comparisons</div>
+        <div class="nav-item teach-item"><div class="nav-mark"></div> Rubric Builder</div>
+        <div class="nav-section-label mentoring" style="margin-top:4px;">Mentoring — Development</div>
+        <div class="nav-item mentor-item active"><div class="nav-mark"></div> Cohort View</div>
+        <div class="nav-item mentor-item" onclick="goTo('screen-mentor-reflections')"><div class="nav-mark"></div> Reflection Responses</div>
+        <div class="nav-item mentor-item"><div class="nav-mark"></div> Development Trends</div>
+        <div class="nav-section-label" style="margin-top:4px;">Tools</div>
+        <div class="nav-item"><div class="nav-mark"></div> Create Assignment</div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-chip"><div class="user-avatar" style="background:var(--sage);">RS</div><div><div class="user-name">Prof. R. Sharma</div><div class="user-role">Teacher / Mentor · History</div></div></div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="topbar">
+        <button class="back-btn" onclick="goTo('screen-teacher-dash')">Student Overview</button>
+        <div class="topbar-title" style="flex:1;padding-left:14px;">Cohort View — Cohort A</div>
+        <div class="label-pill lp-sage">12 students assigned</div>
+        <button class="btn btn-ghost btn-sm" onclick="goTo('screen-login')">Log out</button>
+      </div>
+      <div class="content">
+        <div class="g3" style="margin-bottom:20px;">
+          <div class="card" style="border-top:3px solid var(--forest);"><div class="stat-label">Cohort Average</div><div class="stat-value">64</div><div class="stat-sub">Development Index this week</div></div>
+          <div class="card" style="border-top:3px solid var(--sage);"><div class="stat-label">Reflection Completion</div><div class="stat-value">83%</div><div class="stat-sub">10 of 12 submitted reflections</div></div>
+          <div class="card" style="border-top:3px solid var(--warm);"><div class="stat-label">Requiring Attention</div><div class="stat-value">2</div><div class="stat-sub">Scheduled sessions pending</div></div>
+        </div>
+        <div style="margin-bottom:14px;font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--forest-dk);">Individual Development Records</div>
+        <div class="data-table" style="margin-bottom:18px;">
+          <div class="table-head" style="grid-template-columns:1fr 90px 90px 80px 80px 100px;"><div>Student</div><div>DI This Week</div><div>DI Previous</div><div>Trend</div><div>Refl. Quality</div><div>Mentor Status</div></div>
+          <div class="table-row" style="grid-template-columns:1fr 90px 90px 80px 80px 100px;"><div style="display:flex;align-items:center;gap:9px;"><div class="student-av">AP</div><div><div style="font-weight:500;">Anish Poudel</div><div style="font-size:10px;color:var(--ink-muted);">BIM-047</div></div></div><div style="font-family:'DM Mono',monospace;font-size:13px;font-weight:600;color:var(--forest);">72</div><div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted);">68</div><div class="trend-up">+ 4</div><div style="font-family:'DM Mono',monospace;font-size:12px;">7.1 / 10</div><div class="status-tag st-clear">On track</div></div>
+          <div class="table-row" style="grid-template-columns:1fr 90px 90px 80px 80px 100px;"><div style="display:flex;align-items:center;gap:9px;"><div class="student-av" style="background:var(--warm);">SR</div><div><div style="font-weight:500;">Sita Rana</div><div style="font-size:10px;color:var(--ink-muted);">BIM-031</div></div></div><div style="font-family:'DM Mono',monospace;font-size:13px;font-weight:600;color:var(--ink-mid);">38</div><div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted);">42</div><div class="trend-down">– 4</div><div style="font-family:'DM Mono',monospace;font-size:12px;">4.2 / 10</div><div class="status-tag st-flag">Session due</div></div>
+          <div class="table-row" style="grid-template-columns:1fr 90px 90px 80px 80px 100px;"><div style="display:flex;align-items:center;gap:9px;"><div class="student-av" style="background:var(--sage);">PK</div><div><div style="font-weight:500;">Priya KC</div><div style="font-size:10px;color:var(--ink-muted);">BIM-062</div></div></div><div style="font-family:'DM Mono',monospace;font-size:13px;font-weight:600;color:var(--forest);">81</div><div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted);">76</div><div class="trend-up">+ 5</div><div style="font-family:'DM Mono',monospace;font-size:12px;">8.4 / 10</div><div class="status-tag st-clear">On track</div></div>
+          <div class="table-row" style="grid-template-columns:1fr 90px 90px 80px 80px 100px;"><div style="display:flex;align-items:center;gap:9px;"><div class="student-av" style="background:var(--ink-muted);">RM</div><div><div style="font-weight:500;">Rohan Magar</div><div style="font-size:10px;color:var(--ink-muted);">BIM-019</div></div></div><div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--ink-muted);">—</div><div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted);">51</div><div class="trend-none">—</div><div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted);">—</div><div class="status-tag st-low">No activity</div></div>
+          <div class="table-row" style="grid-template-columns:1fr 90px 90px 80px 80px 100px;"><div style="display:flex;align-items:center;gap:9px;"><div class="student-av" style="background:var(--forest-dk);">NB</div><div><div style="font-weight:500;">Nima Bhatt</div><div style="font-size:10px;color:var(--ink-muted);">BIM-055</div></div></div><div style="font-family:'DM Mono',monospace;font-size:13px;font-weight:600;color:var(--forest);">69</div><div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted);">71</div><div class="trend-down">– 2</div><div style="font-family:'DM Mono',monospace;font-size:12px;">6.8 / 10</div><div class="status-tag st-review">Watch</div></div>
+        </div>
+        <div class="mentor-note"><div class="mentor-note-label">Cohort Observation</div><div class="mentor-note-text">Two students in this cohort show a declining Development Index over consecutive weeks. Scheduled mentoring sessions are the appropriate response before the final submission deadline. Reflection quality scores are a better predictor of long-term academic growth than the index score alone.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     SCREEN 7 — MENTOR REFLECTION RESPONSES
+═══════════════════════════════════ -->
+<div class="screen" id="screen-mentor-reflections">
+  <div class="app-shell">
+    <div class="sidebar">
+      <div class="sidebar-logo"><div class="logo-mark"></div><div class="sidebar-wordmark">Skill<span>Bridge</span></div></div>
+      <div class="sidebar-nav">
+        <div class="nav-section-label teaching">Teaching — Evaluation</div>
+        <div class="nav-item teach-item" onclick="goTo('screen-teacher-dash')"><div class="nav-mark"></div> Student Overview</div>
+        <div class="nav-item teach-item"><div class="nav-mark"></div> Assignments <span class="nav-count">4</span></div>
+        <div class="nav-item teach-item"><div class="nav-mark"></div> Draft Comparisons</div>
+        <div class="nav-item teach-item"><div class="nav-mark"></div> Rubric Builder</div>
+        <div class="nav-section-label mentoring" style="margin-top:4px;">Mentoring — Development</div>
+        <div class="nav-item mentor-item" onclick="goTo('screen-mentor-cohort')"><div class="nav-mark"></div> Cohort View</div>
+        <div class="nav-item mentor-item active"><div class="nav-mark"></div> Reflection Responses</div>
+        <div class="nav-item mentor-item"><div class="nav-mark"></div> Development Trends</div>
+        <div class="nav-section-label" style="margin-top:4px;">Tools</div>
+        <div class="nav-item"><div class="nav-mark"></div> Create Assignment</div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-chip"><div class="user-avatar" style="background:var(--sage);">RS</div><div><div class="user-name">Prof. R. Sharma</div><div class="user-role">Teacher / Mentor · History</div></div></div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="topbar">
+        <button class="back-btn" onclick="goTo('screen-mentor-cohort')">Cohort View</button>
+        <div class="topbar-title" style="flex:1;padding-left:14px;">Reflection Responses</div>
+        <div class="label-pill lp-muted">The Causes of World War I</div>
+        <div class="label-pill lp-sage">Stage 3 · Draft reflection</div>
+      </div>
+      <div class="content">
+        <div style="font-size:11px;color:var(--ink-muted);font-style:italic;margin-bottom:16px;padding:10px 14px;background:var(--parchment-dk);border-radius:var(--radius);">Showing student responses to the four reflection questions for this assignment stage. You may leave a mentor note against any response. Notes are visible only to you and the student.</div>
+
+        <!-- Student 1 — Expanded -->
+        <div class="refl-response-card expanded" style="margin-bottom:12px;">
+          <div class="refl-response-header" onclick="toggleReflCard(this)">
+            <div style="display:flex;align-items:center;gap:10px;"><div class="student-av">AP</div><div><div style="font-size:13px;font-weight:600;">Anish Poudel</div><div style="font-size:10.5px;color:var(--ink-muted);">Submitted Mar 4 &nbsp;·&nbsp; Reflection quality: 7.1 / 10</div></div></div>
+            <div style="display:flex;align-items:center;gap:8px;"><div class="label-pill lp-forest">Q4 complete</div><div style="font-size:11px;color:var(--ink-muted);">Collapse</div></div>
+          </div>
+          <div class="refl-response-body">
+            <div class="refl-response-q"><div class="refl-response-q-num">1</div><div style="flex:1;"><div style="font-size:10.5px;font-weight:600;color:var(--ink-muted);margin-bottom:4px;">What was your weakest argument?</div><div style="font-size:12.5px;color:var(--ink-mid);line-height:1.65;">My argument that nationalism was the primary cause is insufficiently supported. I rely on the assassination of Archduke Franz Ferdinand as evidence without adequately explaining the structural conditions that made that event so consequential across the alliance system.</div></div></div>
+            <div class="refl-response-q"><div class="refl-response-q-num">2</div><div style="flex:1;"><div style="font-size:10.5px;font-weight:600;color:var(--ink-muted);margin-bottom:4px;">What feedback changed your thinking?</div><div style="font-size:12.5px;color:var(--ink-mid);line-height:1.65;">The feedback on Draft v2 about distinguishing proximate from structural causes helped me recognise that I was conflating a trigger event with an underlying cause. I have revised the Section 2 framing but need to develop this further.</div></div></div>
+            <div class="refl-response-q" style="border-color:rgba(91,158,122,0.25);background:rgba(91,158,122,0.03);"><div class="refl-response-q-num" style="background:var(--sage);">4</div><div style="flex:1;"><div style="font-size:10.5px;font-weight:600;color:var(--forest);margin-bottom:4px;">AI influence</div><div style="font-size:12.5px;color:var(--ink-mid);line-height:1.65;">I used the AI tutor to develop my initial outline and to test the logic of my argument. I verified the sources independently through my Stage 2 research notes before including claims in the draft. The tutor prompted me to consider alliance obligations more carefully.</div></div></div>
+            <div style="padding:13px 16px;border-top:1px solid var(--border);background:var(--parchment);">
+              <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:7px;">Leave a mentor note — visible to student</div>
+              <textarea class="field-textarea" rows="2" placeholder="Respond to this student's reflection or note a point to raise in your next session."></textarea>
+              <div style="display:flex;justify-content:flex-end;margin-top:8px;"><button class="btn btn-outline btn-sm" onclick="showToast('Mentor note saved.')">Save note</button></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student 2 — Collapsed -->
+        <div class="refl-response-card" style="margin-bottom:12px;">
+          <div class="refl-response-header" onclick="toggleReflCard(this)">
+            <div style="display:flex;align-items:center;gap:10px;"><div class="student-av" style="background:var(--warm);">SR</div><div><div style="font-size:13px;font-weight:600;">Sita Rana</div><div style="font-size:10.5px;color:var(--ink-muted);">Submitted Mar 3 &nbsp;·&nbsp; Reflection quality: 4.2 / 10</div></div></div>
+            <div style="display:flex;align-items:center;gap:8px;"><div class="label-pill lp-warm">Q4 incomplete</div><div style="font-size:11px;color:var(--ink-muted);">Expand</div></div>
+          </div>
+          <div class="refl-response-body" style="display:none;">
+            <div class="refl-response-q"><div class="refl-response-q-num">1</div><div style="flex:1;"><div style="font-size:10.5px;font-weight:600;color:var(--ink-muted);margin-bottom:4px;">What was your weakest argument?</div><div style="font-size:12.5px;color:var(--ink-mid);line-height:1.65;">I think my conclusion is weak.</div></div></div>
+            <div class="refl-response-q" style="border-color:rgba(91,158,122,0.25);background:rgba(91,158,122,0.03);"><div class="refl-response-q-num" style="background:var(--sage);">4</div><div style="flex:1;"><div style="font-size:10.5px;font-weight:600;color:var(--forest);margin-bottom:4px;">AI influence</div><div style="font-size:12.5px;color:var(--ink-muted);font-style:italic;">No response submitted.</div></div></div>
+            <div style="padding:13px 16px;border-top:1px solid var(--border);background:var(--parchment);">
+              <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:7px;">Leave a mentor note — visible to student</div>
+              <textarea class="field-textarea" rows="2" placeholder="Respond to this student's reflection or note a point to raise in your next session."></textarea>
+              <div style="display:flex;justify-content:flex-end;margin-top:8px;"><button class="btn btn-outline btn-sm" onclick="showToast('Mentor note saved.')">Save note</button></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student 3 — Collapsed -->
+        <div class="refl-response-card">
+          <div class="refl-response-header" onclick="toggleReflCard(this)">
+            <div style="display:flex;align-items:center;gap:10px;"><div class="student-av" style="background:var(--sage);">PK</div><div><div style="font-size:13px;font-weight:600;">Priya KC</div><div style="font-size:10.5px;color:var(--ink-muted);">Submitted Mar 4 &nbsp;·&nbsp; Reflection quality: 8.4 / 10</div></div></div>
+            <div style="display:flex;align-items:center;gap:8px;"><div class="label-pill lp-forest">Q4 complete</div><div style="font-size:11px;color:var(--ink-muted);">Expand</div></div>
+          </div>
+          <div class="refl-response-body" style="display:none;">
+            <div class="refl-response-q"><div class="refl-response-q-num">1</div><div style="flex:1;"><div style="font-size:10.5px;font-weight:600;color:var(--ink-muted);margin-bottom:4px;">What was your weakest argument?</div><div style="font-size:12.5px;color:var(--ink-mid);line-height:1.65;">My treatment of the Schlieffen Plan as a cause rather than a consequence of the alliance system is insufficiently argued. I need to return to the Fischer controversy and address the German strategic planning question with more precision.</div></div></div>
+            <div style="padding:13px 16px;border-top:1px solid var(--border);background:var(--parchment);">
+              <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:7px;">Leave a mentor note — visible to student</div>
+              <textarea class="field-textarea" rows="2" placeholder="Respond to this student's reflection or note a point to raise in your next session."></textarea>
+              <div style="display:flex;justify-content:flex-end;margin-top:8px;"><button class="btn btn-outline btn-sm" onclick="showToast('Mentor note saved.')">Save note</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     SCREEN 8 — ADMIN DASHBOARD
+═══════════════════════════════════ -->
+<div class="screen" id="screen-admin">
+  <div class="app-shell">
+    <div class="sidebar">
+      <div class="sidebar-logo"><div class="logo-mark"></div><div class="sidebar-wordmark">Skill<span>Bridge</span></div></div>
+      <div class="sidebar-nav">
+        <div class="nav-section-label">Institution</div>
+        <div class="nav-item active"><div class="nav-mark"></div> Overview</div>
+        <div class="nav-item"><div class="nav-mark"></div> Departmental Analysis</div>
+        <div class="nav-item"><div class="nav-mark"></div> Faculty Assessment Variance</div>
+        <div class="nav-item"><div class="nav-mark"></div> AI Usage Report</div>
+        <div class="nav-section-label">Governance</div>
+        <div class="nav-item"><div class="nav-mark"></div> User Management</div>
+        <div class="nav-item"><div class="nav-mark"></div> Course Enrollment</div>
+        <div class="nav-item"><div class="nav-mark"></div> Audit Record</div>
+        <div class="nav-section-label">Reports</div>
+        <div class="nav-item"><div class="nav-mark"></div> Senate Export</div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-chip"><div class="user-avatar" style="background:var(--warm);">AD</div><div><div class="user-name">Admin Office</div><div class="user-role">Institution · KU</div></div></div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-title">Institution Overview</div>
+        <div class="label-pill lp-muted">Spring 2025</div>
+        <div style="font-size:11px;color:var(--ink-muted);">Kathmandu University</div>
+        <button class="btn btn-ghost btn-sm" onclick="goTo('screen-login')">Log out</button>
+      </div>
+      <div class="content">
+        <div class="g4" style="margin-bottom:20px;">
+          <div class="card" style="border-top:3px solid var(--forest);"><div class="stat-label">Average Development Index</div><div class="stat-value">63</div><div class="stat-sub">+5 from previous term</div></div>
+          <div class="card" style="border-top:3px solid var(--sage);"><div class="stat-label">AI Tutor Usage</div><div class="stat-value">71%</div><div class="stat-sub">Students engaging AI tutor</div></div>
+          <div class="card" style="border-top:3px solid var(--warm);"><div class="stat-label">Below Development Threshold</div><div class="stat-value">3</div><div class="stat-sub">Courses below index of 50</div></div>
+          <div class="card" style="border-top:3px solid var(--mint);"><div class="stat-label">Assessment Grade Variance</div><div class="stat-value">14%</div><div class="stat-sub">Across 12 faculty members</div></div>
+        </div>
+        <div class="g2" style="margin-bottom:18px;">
+          <div class="chart-area">
+            <div class="chart-title">Development Index — Grade Correlation</div>
+            <svg viewBox="0 0 380 200" style="width:100%;height:175px;">
+              <line x1="40" y1="10" x2="40" y2="162" stroke="#D8EAE0" stroke-width="1.5"/><line x1="40" y1="162" x2="372" y2="162" stroke="#D8EAE0" stroke-width="1.5"/>
+              <text x="206" y="182" text-anchor="middle" font-family="DM Sans" font-size="8.5" fill="#8A9A90">Development Index</text>
+              <text x="13" y="86" text-anchor="middle" font-family="DM Sans" font-size="8.5" fill="#8A9A90" transform="rotate(-90,13,86)">Grade</text>
+              <line x1="40" y1="40" x2="372" y2="40" stroke="#F0F7F2" stroke-width="1"/><line x1="40" y1="80" x2="372" y2="80" stroke="#F0F7F2" stroke-width="1"/><line x1="40" y1="120" x2="372" y2="120" stroke="#F0F7F2" stroke-width="1"/>
+              <line x1="60" y1="150" x2="358" y2="30" stroke="#A8D5BA" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.7"/>
+              <circle cx="82" cy="138" r="4.5" fill="#2A6B4A" opacity="0.6"/><circle cx="105" cy="128" r="4.5" fill="#2A6B4A" opacity="0.6"/><circle cx="132" cy="112" r="4.5" fill="#2A6B4A" opacity="0.6"/><circle cx="152" cy="104" r="4.5" fill="#2A6B4A" opacity="0.6"/><circle cx="174" cy="93" r="4.5" fill="#2A6B4A" opacity="0.6"/><circle cx="195" cy="88" r="4.5" fill="#2A6B4A" opacity="0.6"/><circle cx="216" cy="78" r="4.5" fill="#2A6B4A" opacity="0.6"/><circle cx="238" cy="70" r="4.5" fill="#2A6B4A" opacity="0.6"/><circle cx="258" cy="59" r="4.5" fill="#2A6B4A" opacity="0.6"/><circle cx="280" cy="53" r="4.5" fill="#2A6B4A" opacity="0.6"/><circle cx="302" cy="46" r="4.5" fill="#2A6B4A" opacity="0.6"/>
+              <circle cx="88" cy="46" r="5.5" fill="#5C3D2E" opacity="0.75" stroke="#FDFBF8" stroke-width="1.5"/><circle cx="108" cy="40" r="5.5" fill="#5C3D2E" opacity="0.75" stroke="#FDFBF8" stroke-width="1.5"/><circle cx="74" cy="36" r="5.5" fill="#5C3D2E" opacity="0.75" stroke="#FDFBF8" stroke-width="1.5"/>
+              <circle cx="298" cy="134" r="5.5" fill="#C8874A" opacity="0.75" stroke="#FDFBF8" stroke-width="1.5"/><circle cx="282" cy="126" r="5.5" fill="#C8874A" opacity="0.75" stroke="#FDFBF8" stroke-width="1.5"/>
+              <circle cx="48" cy="195" r="3.5" fill="#2A6B4A" opacity="0.7"/><text x="56" y="198" font-family="DM Sans" font-size="8" fill="#8A9A90">Standard distribution</text>
+              <circle cx="160" cy="195" r="3.5" fill="#5C3D2E" opacity="0.8"/><text x="168" y="198" font-family="DM Sans" font-size="8" fill="#8A9A90">Grade–process discrepancy</text>
+              <circle cx="296" cy="195" r="3.5" fill="#C8874A" opacity="0.8"/><text x="304" y="198" font-family="DM Sans" font-size="8" fill="#8A9A90">Unrecognised development</text>
+            </svg>
+          </div>
+          <div class="chart-area">
+            <div class="chart-title">AI Usage by Department</div>
+            <div class="bar-chart-h" style="margin-top:6px;">
+              <div class="bar-h-row"><div class="bar-h-label">History</div><div class="bar-h-track"><div class="bar-h-fill" style="width:82%;"></div></div><div class="bar-h-val">82%</div></div>
+              <div class="bar-h-row"><div class="bar-h-label">Economics</div><div class="bar-h-track"><div class="bar-h-fill mid" style="width:68%;"></div></div><div class="bar-h-val">68%</div></div>
+              <div class="bar-h-row"><div class="bar-h-label">Computing</div><div class="bar-h-track"><div class="bar-h-fill note" style="width:91%;"></div></div><div class="bar-h-val">91%</div></div>
+              <div class="bar-h-row"><div class="bar-h-label">Literature</div><div class="bar-h-track"><div class="bar-h-fill" style="width:55%;"></div></div><div class="bar-h-val">55%</div></div>
+              <div class="bar-h-row"><div class="bar-h-label">Business</div><div class="bar-h-track"><div class="bar-h-fill mid" style="width:76%;"></div></div><div class="bar-h-val">76%</div></div>
+            </div>
+            <div style="margin-top:14px;padding:10px 13px;background:var(--parchment);border-radius:var(--radius);border-left:2px solid var(--ink-muted);"><div style="font-size:11px;font-weight:600;color:var(--ink-mid);margin-bottom:3px;">Computing Department — Note</div><div style="font-size:11px;color:var(--ink-muted);line-height:1.55;">91% usage rate combined with a 34% surface-level query rate. A departmental review may be appropriate.</div></div>
+          </div>
+        </div>
+        <div class="card" style="padding:18px 0;">
+          <div style="font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:14px;padding:0 18px;">Faculty Assessment Variance — Development Index Correlation</div>
+          <table style="width:100%;border-collapse:collapse;font-size:12px;">
+            <thead><tr style="background:var(--parchment-dk);"><th style="padding:8px 18px;text-align:left;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-muted);font-weight:600;">Faculty</th><th style="padding:8px 14px;text-align:left;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-muted);font-weight:600;">Department</th><th style="padding:8px 14px;text-align:center;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-muted);font-weight:600;">Avg Grade</th><th style="padding:8px 14px;text-align:center;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-muted);font-weight:600;">Avg Dev. Index</th><th style="padding:8px 14px;text-align:center;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-muted);font-weight:600;">Variance</th><th style="padding:8px 14px;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-muted);font-weight:600;">Status</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--mist);"><td style="padding:9px 18px;font-weight:500;">Prof. R. Sharma</td><td style="padding:9px 14px;color:var(--ink-muted);">History</td><td style="padding:9px 14px;text-align:center;font-family:'DM Mono',monospace;">74%</td><td style="padding:9px 14px;text-align:center;font-family:'DM Mono',monospace;">61</td><td style="padding:9px 14px;text-align:center;font-family:'DM Mono',monospace;">+8%</td><td style="padding:9px 14px;"><span class="status-tag st-clear">Within range</span></td></tr>
+              <tr style="border-bottom:1px solid var(--mist);"><td style="padding:9px 18px;font-weight:500;">Prof. N. Adhikari</td><td style="padding:9px 14px;color:var(--ink-muted);">Economics</td><td style="padding:9px 14px;text-align:center;font-family:'DM Mono',monospace;">81%</td><td style="padding:9px 14px;text-align:center;font-family:'DM Mono',monospace;">44</td><td style="padding:9px 14px;text-align:center;font-family:'DM Mono',monospace;">+37%</td><td style="padding:9px 14px;"><span class="status-tag st-flag">Review recommended</span></td></tr>
+              <tr><td style="padding:9px 18px;font-weight:500;">Prof. S. Basnet</td><td style="padding:9px 14px;color:var(--ink-muted);">Computing</td><td style="padding:9px 14px;text-align:center;font-family:'DM Mono',monospace;">68%</td><td style="padding:9px 14px;text-align:center;font-family:'DM Mono',monospace;">69</td><td style="padding:9px 14px;text-align:center;font-family:'DM Mono',monospace;">-1%</td><td style="padding:9px 14px;"><span class="status-tag st-clear">Within range</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════
+     MODAL — DEVELOPMENT INDEX
+══════════════════════════════ -->
+<div class="overlay" id="modal-effort" onclick="closeModalOnBg(event,'modal-effort')">
+  <div class="modal" style="position:relative;">
+    <button class="modal-close" onclick="closeModal('modal-effort')"></button>
+    <div style="font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:8px;">Development Index — Breakdown</div>
+    <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--forest-dk);margin-bottom:4px;">Score: 72 / 100</div>
+    <div style="font-size:12.5px;color:var(--ink-muted);margin-bottom:18px;line-height:1.6;">A weighted composite of five process dimensions. Faculty review this breakdown, not the number alone.</div>
+
+    <!-- Self-referential progress — primary -->
+    <div class="compare-row">
+      <div class="compare-cell you" style="flex:1.5;"><div class="compare-label">Your score</div><div class="compare-num compare-you">72</div><div class="compare-note">This week</div></div>
+      <div class="compare-cell" style="flex:1.5;"><div class="compare-label">Previous week</div><div class="compare-num">68</div><div class="compare-note">+4 points</div></div>
+    </div>
+    <!-- Class context — secondary, muted -->
+    <div style="display:flex;gap:10px;margin-bottom:20px;">
+      <div style="flex:1;padding:9px 12px;background:var(--parchment);border:1px solid var(--border);border-radius:var(--radius);text-align:center;"><div style="font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:var(--ink-muted);margin-bottom:3px;">Class average</div><div style="font-family:'DM Mono',monospace;font-size:16px;color:var(--ink-muted);">64</div><div style="font-size:9.5px;color:var(--ink-muted);margin-top:2px;">Context only</div></div>
+      <div style="flex:1;padding:9px 12px;background:var(--parchment);border:1px solid var(--border);border-radius:var(--radius);text-align:center;"><div style="font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:var(--ink-muted);margin-bottom:3px;">Upper quartile</div><div style="font-family:'DM Mono',monospace;font-size:16px;color:var(--ink-muted);">81+</div><div style="font-size:9.5px;color:var(--ink-muted);margin-top:2px;">Context only</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:22px;">
+      <div class="ei-bar-row"><div class="ei-bar-label"><span class="ei-bar-name">Draft Iteration Depth</span><span style="font-size:10px;color:var(--ink-muted);">25%</span><span class="ei-bar-score">18 / 25</span></div><div class="ei-bar-track"><div class="ei-bar-fill" style="width:72%;background:var(--forest);"></div></div><div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">3 versions submitted. Word count increased by 745 across versions.</div></div>
+      <div class="ei-bar-row"><div class="ei-bar-label"><span class="ei-bar-name">Time Distribution</span><span style="font-size:10px;color:var(--ink-muted);">20%</span><span class="ei-bar-score">13 / 20</span></div><div class="ei-bar-track"><div class="ei-bar-fill" style="width:65%;background:var(--warm);"></div></div><div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">Work distributed across 5 days. Some concentration near the deadline was recorded.</div></div>
+      <div class="ei-bar-row"><div class="ei-bar-label"><span class="ei-bar-name">Stage Compliance</span><span style="font-size:10px;color:var(--ink-muted);">20%</span><span class="ei-bar-score">20 / 20</span></div><div class="ei-bar-track"><div class="ei-bar-fill" style="width:100%;background:var(--forest);"></div></div><div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">All stages submitted before their respective deadlines.</div></div>
+      <div class="ei-bar-row"><div class="ei-bar-label"><span class="ei-bar-name">Reflection Quality</span><span style="font-size:10px;color:var(--ink-muted);">20%</span><span class="ei-bar-score">14 / 20</span></div><div class="ei-bar-track"><div class="ei-bar-fill" style="width:70%;background:var(--sage);"></div></div><div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">Questions 1–3 answered with adequate depth. Question 4 requires further development.</div></div>
+      <div class="ei-bar-row"><div class="ei-bar-label"><span class="ei-bar-name">AI Dependency Discipline</span><span style="font-size:10px;color:var(--ink-muted);">15%</span><span class="ei-bar-score">7 / 15</span></div><div class="ei-bar-track"><div class="ei-bar-fill" style="width:47%;background:var(--ink-muted);"></div></div><div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">11 queries recorded. Quality score 7.2/10. A proportion were surface-level.</div></div>
+    </div>
+    <div class="obs-box" style="margin-bottom:14px;"><strong>Observation:</strong> Your revision depth has increased compared to previous submissions. Beginning work earlier in the cycle would likely improve your Time Distribution score.</div>
+    <div style="background:var(--parchment);border-left:3px solid var(--border-dk);padding:13px 15px;border-radius:var(--radius);font-size:12px;color:var(--ink-mid);line-height:1.6;">Your highest dimension is Stage Compliance. AI Dependency Discipline is your lowest. Asking more specific, substantive questions in the AI Tutor would improve that score.</div>
+    <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:18px;" onclick="closeModal('modal-effort')">Close</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════
+     MODAL — RUBRIC
+══════════════════════════════ -->
+<div class="overlay" id="modal-rubric" onclick="closeModalOnBg(event,'modal-rubric')">
+  <div class="modal" style="position:relative;max-width:580px;">
+    <button class="modal-close" onclick="closeModal('modal-rubric')"></button>
+    <div style="font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:8px;">Assessment Rubric — Stage 3</div>
+    <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--forest-dk);margin-bottom:18px;">The Causes of World War I</div>
+    <div style="border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:18px;">
+      <div style="display:grid;grid-template-columns:2fr 1fr 3fr;background:var(--parchment-dk);padding:9px 14px;font-size:8.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-muted);"><div>Criterion</div><div>Weight</div><div>Descriptor</div></div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 3fr;padding:11px 14px;border-top:1px solid var(--border);align-items:start;gap:8px;font-size:12px;"><div style="font-weight:600;color:var(--ink);">Argument &amp; Thesis</div><div style="font-family:'DM Mono',monospace;color:var(--ink-muted);">30%</div><div style="color:var(--ink-mid);line-height:1.6;">A clear, contestable thesis is present and consistently supported throughout the essay. Evidence is selected and deployed to advance the argument.</div></div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 3fr;padding:11px 14px;border-top:1px solid var(--border);align-items:start;gap:8px;font-size:12px;background:rgba(42,107,74,0.02);"><div style="font-weight:600;color:var(--ink);">Use of Sources</div><div style="font-family:'DM Mono',monospace;color:var(--ink-muted);">25%</div><div style="color:var(--ink-mid);line-height:1.6;">Primary and secondary sources are cited accurately and used to develop — not merely illustrate — the argument. Sources are critically engaged.</div></div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 3fr;padding:11px 14px;border-top:1px solid var(--border);align-items:start;gap:8px;font-size:12px;"><div style="font-weight:600;color:var(--ink);">Analytical Depth</div><div style="font-family:'DM Mono',monospace;color:var(--ink-muted);">25%</div><div style="color:var(--ink-mid);line-height:1.6;">The essay distinguishes between causes, recognises complexity, and avoids oversimplification. Competing historiographical interpretations are acknowledged.</div></div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 3fr;padding:11px 14px;border-top:1px solid var(--border);align-items:start;gap:8px;font-size:12px;background:rgba(42,107,74,0.02);"><div style="font-weight:600;color:var(--ink);">Structure &amp; Clarity</div><div style="font-family:'DM Mono',monospace;color:var(--ink-muted);">20%</div><div style="color:var(--ink-mid);line-height:1.6;">The essay is organised clearly. Transitions are logical. The conclusion follows from the argument and does not introduce new claims.</div></div>
+    </div>
+    <div class="mentor-note"><div class="mentor-note-label">Faculty Note</div><div class="mentor-note-text">For this draft stage, focus on Argument and Analytical Depth. Source integration and structural refinement are the priority for your final submission.</div></div>
+    <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:18px;" onclick="closeModal('modal-rubric')">Close</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════
+     MODAL — SUBMISSION (draft + final)
+══════════════════════════════ -->
+<div class="overlay" id="modal-submit-complete" onclick="closeModalOnBg(event,'modal-submit-complete')">
+  <div class="modal" style="position:relative;max-width:460px;">
+    <button class="modal-close" onclick="closeModal('modal-submit-complete')"></button>
+    <div class="submit-body">
+      <div style="width:36px;height:2px;background:var(--forest);margin:0 auto 20px;"></div>
+      <div class="submit-title" id="submit-modal-title">Your work has been submitted.</div>
+      <div class="submit-sub" id="submit-modal-sub">Your development continues.</div>
+      <div class="submit-record">
+        <div class="submit-record-row"><span class="submit-record-key">Active working days</span><span class="submit-record-val">6</span></div>
+        <div class="submit-record-row"><span class="submit-record-key">Draft versions submitted</span><span class="submit-record-val" id="submit-draft-count">4</span></div>
+        <div class="submit-record-row"><span class="submit-record-key">AI tutor queries</span><span class="submit-record-val">11</span></div>
+        <div class="submit-record-row"><span class="submit-record-key">Stage compliance</span><span class="submit-record-val">Complete</span></div>
+      </div>
+      <div class="obs-box" style="text-align:left;margin-bottom:14px;">Distributing work across 6 days was consistent with your strongest submissions. Maintaining that pattern in the next assignment would support deeper analytical engagement.</div>
+      <!-- Conditional AI notice (populated by JS) -->
+      <div class="ai-notice draft" id="submit-ai-notice" style="margin-bottom:14px;">
+        <div class="ai-notice-label" id="submit-ai-notice-label">AI session data recorded</div>
+        <div id="submit-ai-notice-body"></div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="closeModal('modal-submit-complete');returnToDash()">Return to Dashboard</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════
+     MODAL — GRADE RELEASE
+══════════════════════════════ -->
+<div class="overlay" id="modal-grade-release" onclick="closeModalOnBg(event,'modal-grade-release')">
+  <div class="modal" style="position:relative;max-width:540px;">
+    <button class="modal-close" onclick="closeModal('modal-grade-release')"></button>
+    <div style="font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:7px;">Grade Released — Research Essay</div>
+    <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--forest-dk);margin-bottom:18px;">Impact of Remittance on Nepali Economy</div>
+    <div class="grade-panel">
+      <div class="grade-col"><div class="grade-col-label">Grade</div><div class="grade-col-value">A−</div><div style="font-size:12px;color:var(--ink-muted);">81% · Economics 101</div><div class="grade-note">Improved from B+ in the previous assignment.</div></div>
+      <div class="grade-col" style="background:rgba(42,107,74,0.03);"><div class="grade-col-label">Development Index</div><div class="grade-col-value" style="color:var(--forest);">79</div><div style="font-size:12px;color:var(--ink-muted);">Your previous: 68</div><div class="grade-note">Revision depth has increased compared to previous submissions.</div></div>
+      <div class="grade-col"><div class="grade-col-label">Faculty Feedback</div><div style="font-size:11.5px;color:var(--ink-mid);line-height:1.65;margin-top:6px;">"Strong use of data. The argument in Section 3 required tighter reasoning. Revision depth was commendable."</div></div>
+    </div>
+    <div class="obs-box" style="margin-bottom:16px;">Your revision depth has increased compared to previous submissions. This pattern, sustained across the next assignment, would bring your Development Index into the upper quartile of the cohort.</div>
+    <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="closeModal('modal-grade-release')">Close</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════
+     MODALS — INTERVENTION PANELS
+══════════════════════════════ -->
+<div class="overlay" id="modal-intervention-ai" onclick="closeModalOnBg(event,'modal-intervention-ai')">
+  <div class="modal" style="position:relative;max-width:460px;">
+    <button class="modal-close" onclick="closeModal('modal-intervention-ai')"></button>
+    <div style="font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:12px;">Process Indicator — AI Support Overdependence</div>
+    <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--forest-dk);margin-bottom:6px;">4 students identified</div>
+    <div style="font-size:12px;color:var(--ink-muted);margin-bottom:6px;font-style:italic;">3 moderate. 1 sustained over multiple assignments.</div>
+    <div style="font-size:12.5px;color:var(--ink-mid);margin-bottom:18px;line-height:1.6;">High query frequency alongside low question quality scores. AI use appears to be substituting for independent reasoning rather than supporting it.</div>
+    <div class="intervention-panel"><div class="intervention-label">Suggested faculty responses</div>
+      <div class="intervention-action"><div class="ia-rule"></div><div>Reduce AI hint frequency for the sustained case in the next assignment cycle.</div></div>
+      <div class="intervention-action"><div class="ia-rule"></div><div>Require an expanded response to the AI influence reflection question before final submission is accepted.</div></div>
+      <div class="intervention-action"><div class="ia-rule"></div><div>Schedule an individual mentoring session to discuss independent research practice.</div></div>
+      <div class="intervention-action"><div class="ia-rule"></div><div>Issue a written note on source verification requirements to all four students.</div></div>
+    </div>
+    <div class="reviewed-note">Once marked as reviewed, a log entry will be created in each student's development record. Marking as reviewed does not dismiss the pattern — it records your awareness of it.</div>
+    <button class="btn btn-ghost btn-sm" style="margin-top:14px;" onclick="closeModal('modal-intervention-ai');showToast('Logged to development records.')">Mark as reviewed</button>
+  </div>
+</div>
+
+<div class="overlay" id="modal-intervention-lehg" onclick="closeModalOnBg(event,'modal-intervention-lehg')">
+  <div class="modal" style="position:relative;max-width:460px;">
+    <button class="modal-close" onclick="closeModal('modal-intervention-lehg')"></button>
+    <div style="font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:12px;">Process Indicator — Grade–Process Discrepancy</div>
+    <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--forest-dk);margin-bottom:6px;">3 students identified</div>
+    <div style="font-size:12px;color:var(--ink-muted);margin-bottom:6px;font-style:italic;">Pattern observed across 3 or more assignments.</div>
+    <div style="font-size:12.5px;color:var(--ink-mid);margin-bottom:18px;line-height:1.6;">Development Index below 40, grade consistently above 75. The submitted outcome does not reflect the process record. This pattern has persisted across several assignments.</div>
+    <div class="intervention-panel"><div class="intervention-label">Suggested faculty responses</div>
+      <div class="intervention-action"><div class="ia-rule"></div><div>Review whether the rubric permits high grades without demonstrated process engagement.</div></div>
+      <div class="intervention-action"><div class="ia-rule"></div><div>Provide structured written commentary on process expectations with the next graded submission.</div></div>
+      <div class="intervention-action"><div class="ia-rule"></div><div>Schedule individual sessions to discuss each student's approach to the assignment.</div></div>
+      <div class="intervention-action"><div class="ia-rule"></div><div>Note in the academic record for review if the pattern continues into the following term.</div></div>
+    </div>
+    <div class="reviewed-note">Once marked as reviewed, a log entry will be created in each student's development record. Marking as reviewed does not dismiss the pattern — it records your awareness of it.</div>
+    <button class="btn btn-ghost btn-sm" style="margin-top:14px;" onclick="closeModal('modal-intervention-lehg');showToast('Logged to development records.')">Mark as reviewed</button>
+  </div>
+</div>
+
+<div class="overlay" id="modal-intervention-helg" onclick="closeModalOnBg(event,'modal-intervention-helg')">
+  <div class="modal" style="position:relative;max-width:460px;">
+    <button class="modal-close" onclick="closeModal('modal-intervention-helg')"></button>
+    <div style="font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:12px;">Process Indicator — Unrecognised Development</div>
+    <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--forest-dk);margin-bottom:6px;">2 students identified</div>
+    <div style="font-size:12px;color:var(--ink-muted);margin-bottom:6px;font-style:italic;">Isolated to one assignment at present.</div>
+    <div style="font-size:12.5px;color:var(--ink-mid);margin-bottom:18px;line-height:1.6;">Consistent draft submissions and substantive reflections, but grade below 50. These students are engaged. The disparity may reflect unclear assessment criteria or feedback.</div>
+    <div class="intervention-panel"><div class="intervention-label">Suggested faculty responses</div>
+      <div class="intervention-action"><div class="ia-rule"></div><div>Review whether written feedback was sufficiently clear and actionable.</div></div>
+      <div class="intervention-action"><div class="ia-rule"></div><div>Offer a structured session to walk through the rubric with each student.</div></div>
+      <div class="intervention-action"><div class="ia-rule"></div><div>Schedule a mentoring conversation to understand their approach and identify where support is needed.</div></div>
+    </div>
+    <div class="reviewed-note">Once marked as reviewed, a log entry will be created in each student's development record. Marking as reviewed does not dismiss the pattern — it records your awareness of it.</div>
+    <button class="btn btn-ghost btn-sm" style="margin-top:14px;" onclick="closeModal('modal-intervention-helg');showToast('Logged to development records.')">Mark as reviewed</button>
+  </div>
+</div>
+
+<div class="overlay" id="modal-intervention-silent" onclick="closeModalOnBg(event,'modal-intervention-silent')">
+  <div class="modal" style="position:relative;max-width:460px;">
+    <button class="modal-close" onclick="closeModal('modal-intervention-silent')"></button>
+    <div style="font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:12px;">Process Indicator — Low Engagement Signals</div>
+    <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--forest-dk);margin-bottom:6px;">5 students identified</div>
+    <div style="font-size:12px;color:var(--ink-muted);margin-bottom:6px;font-style:italic;">No platform activity in 5 or more days. Deadline in 2 days.</div>
+    <div style="font-size:12.5px;color:var(--ink-mid);margin-bottom:18px;line-height:1.6;">These students have not engaged with the platform for 5 or more days. At current stage, they are unlikely to submit on time without intervention.</div>
+    <div class="intervention-panel"><div class="intervention-label">Suggested faculty responses</div>
+      <div class="intervention-action"><div class="ia-rule"></div><div>Send a direct message acknowledging the upcoming deadline and confirming their awareness of stage requirements.</div></div>
+      <div class="intervention-action"><div class="ia-rule"></div><div>Contact directly — a personal communication is more effective at this stage than an automated reminder.</div></div>
+      <div class="intervention-action"><div class="ia-rule"></div><div>Check academic welfare records for any relevant context before making contact.</div></div>
+    </div>
+    <div class="reviewed-note">Once marked as reviewed, a log entry will be created in each student's development record. Marking as reviewed does not dismiss the pattern — it records your awareness of it.</div>
+    <button class="btn btn-ghost btn-sm" style="margin-top:14px;" onclick="closeModal('modal-intervention-silent');showToast('Logged to development records.')">Mark as reviewed</button>
+  </div>
+</div>
+
+
+<!-- Navigation -->
+<div class="screen-indicator" id="screen-indicator">
+  <div class="screen-dot current" onclick="goTo('screen-login')"></div>
+  <div class="screen-dot" onclick="goTo('screen-student-dash')"></div>
+  <div class="screen-dot" onclick="goTo('screen-assignment')"></div>
+  <div class="screen-dot" onclick="goTo('screen-tutor')"></div>
+  <div class="screen-dot" onclick="goTo('screen-teacher-dash')"></div>
+  <div class="screen-dot" onclick="goTo('screen-mentor-cohort')"></div>
+  <div class="screen-dot" onclick="goTo('screen-mentor-reflections')"></div>
+  <div class="screen-dot" onclick="goTo('screen-admin')"></div>
+</div>
+<div class="kb-hint">Arrow keys or dots to navigate</div>
+<div class="toast-notif" id="toast"></div>
+
+</div>
+<script src="main.js"></script>
+</body>
+</html>
